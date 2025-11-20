@@ -1,5 +1,6 @@
 import { Switch } from '@mui/material';
 import React, { useState } from 'react'
+import Fav from './images/img.jpg'
 
 const App = () => {
   const [image1, setImage1] = useState(null);
@@ -42,6 +43,14 @@ const App = () => {
     setPermanent(e.target.checked ? local : "");
   };
 
+const handleSubmit = (e) => {
+  e.preventDefault(); 
+  if (agreed===true) return; 
+
+};
+
+<form onSubmit={handleSubmit}></form>
+
 
   let educationDetails = null;
 
@@ -74,10 +83,10 @@ const App = () => {
 
   return (
     <>
-      <form>
+      <form onSubmit={handleSubmit}>
         <h2>Form</h2>
         <label>Name</label>
-        <input type="text" placeholder="Enter Text" />
+        <input type="text" placeholder="Enter Text" required />
         <br />
 
         <label>Email</label>
@@ -221,6 +230,10 @@ const App = () => {
           <div className="popBox">
             <div className="box">
               <h2>Terms & Conditions</h2>
+                <button className="popup-cross" onClick={() => setShowPopup(false)}
+              >
+                &times;
+              </button>
               <h3>You agree to the following:</h3>
               <p>You have understood the course content.
                 You have understood the course duration.
@@ -233,8 +246,7 @@ const App = () => {
                 setShowPopup(false);
                 setChecked(true);
                 setAgreed(true);
-              }}
-              >I Agree </button>
+              }} >I Agree </button>
 
               <button onClick={() => {
                 setShowPopup(false);
